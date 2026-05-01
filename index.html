@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starti - منصة ربط الخبراء</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- رابط خط Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- رابط أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS للزر فقط -->
+    <style>
+    .ai-search-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 15px 35px;
+        font-size: 18px;
+        border-radius: 50px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px auto;
+        font-weight: 600;
+        transition: all 0.3s;
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        min-width: 350px;
+    }
+
+    .ai-search-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .ai-search-btn i {
+        font-size: 20px;
+    }
+
+    .search-filter {
+        text-align: center;
+        margin: 30px 0;
+    }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo مع أنيميشن -->
+            <div class="logo-container" onclick="window.location.href='index.html'">
+                <img src="logo.png" class="logo" alt="StartAPI Logo">
+                <span class="logo-text">LIA<span class="logo-highlight"></span></span>
+            </div>
+
+            <!-- قائمة التنقل -->
+            <ul class="nav-links">
+                <li class="nav-item" onclick="window.location.href='index.html'">
+                    <i class="fas fa-home"></i> الرئيسية
+                </li>
+                <li class="nav-item" onclick="window.location.href='experts.html'">
+                    <i class="fas fa-user-tie"></i> الخبراء
+                </li>
+                <li class="nav-item" onclick="window.location.href='services.html'">
+                    <i class="fas fa-concierge-bell"></i> الخدمات
+                </li>
+                <li class="nav-item" onclick="window.location.href='contact.html'">
+                    <i class="fas fa-envelope"></i> اتصل بنا
+                </li>
+                <li class="btn-login" onclick="window.location.href='login.html'">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </li>
+            </ul>
+
+            <!-- زر القائمة للموبايل -->
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <!-- نص مع أنيميشن الكتابة -->
+            <h1 class="hero-title" id="typingText">
+                <span class="typing-cursor"></span>
+            </h1>
+            <p class="hero-subtitle">استشارات قانونية، مالية، محاسبية، وبناء بروتوتايب — مكان واحد لجميع الخدمات.</p>
+
+            <!-- شكل هندسي متحرك -->
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+
+            <!-- البحث والتصفية - زر واحد فقط -->
+            <div class="search-filter">
+                <button class="ai-search-btn" onclick="window.location.href='ai-search.html'">
+                    <i class="fas fa-robot"></i> البحث الذكي بالذكاء الاصطناعي
+                </button>
+            </div>
+
+            <!-- أزرار CTA -->
+            <div class="hero-buttons">
+                <button class="cta-btn primary-btn" id="getStartedBtn" onclick="window.location.href='register.html'">
+                    <i class="fas fa-rocket"></i> ابدأ الآن
+                </button>
+                <button class="cta-btn secondary-btn" id="exploreServicesBtn">
+                    <i class="fas fa-eye"></i> استكشاف الخدمات
+                </button>
+            </div>
+
+            <!-- إحصائيات متحركة -->
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="250">0</div>
+                    <div class="stat-label">خبير معتمد</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="1200">0</div>
+                    <div class="stat-label">مشروع مكتمل</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="98">0</div>
+                    <div class="stat-label">% رضا العملاء</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="48">0</div>
+                    <div class="stat-label">ولاية مغطاة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم بطاقات الخدمات -->
+    <section class="services-section" id="servicesSection">
+        <div class="section-header">
+            <h2 class="services-title">خدماتنا المتكاملة</h2>
+            <p class="services-subtitle">كل ما تحتاجه لمشروعك في مكان واحد</p>
+        </div>
+        
+        <div class="services-container" id="servicesContainer">
+            <!-- البطاقات سيتم إنشاؤها بواسطة JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="logo.png" class="logo" alt="StartAPI Logo">
+                <span class="logo-text">Start<span class="logo-highlight">API</span></span>
+                <p class="footer-description">منصتك الذكية لربط الخبراء بالعملاء</p>
+            </div>
+            <div class="footer-copy">
+                &copy; 2025 LIA. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

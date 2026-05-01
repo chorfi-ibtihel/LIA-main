@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول -Starti</title>
+    
+    <!-- رابط CSS الرئيسي -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- رابط CSS الخاص بالمصادقة -->
+    <link rel="stylesheet" href="auth.css">
+    
+    <!-- رابط خط Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- رابط أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS إضافي للتحسينات -->
+    <style>
+        /* تحسينات إضافية */
+        .error-message {
+            color: #ff4757;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-input.error {
+            border-color: #ff4757 !important;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .forgot-password {
+            color: #18C6F8;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #0A1A2F;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="auth-page">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="logo-container" onclick="window.location.href='index.html'">
+                <img src="logo.png" class="logo" alt="StartAPI Logo">
+                <span class="logo-text">LIA<span class="logo-highlight"></span></span>
+            </div>
+
+            <!-- زر العودة للرئيسية -->
+            <div class="back-home" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+                <span>العودة للرئيسية</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم تسجيل الدخول -->
+    <section class="auth-section">
+        <div class="auth-container">
+            <!-- الشكل الجانبي -->
+            <div class="auth-side">
+                <div class="auth-side-content">
+                    <h2 class="auth-side-title">مرحباً بعودتك!</h2>
+                    <p class="auth-side-text">
+                        سجل دخولك للوصول إلى جميع الخدمات والاستفادة من خبراء StartAPI
+                    </p>
+                    <div class="auth-features">
+                        <div class="auth-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>الوصول إلى جميع الخبراء</span>
+                        </div>
+                        <div class="auth-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>حجز استشارات مباشرة</span>
+                        </div>
+                        <div class="auth-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>تتبع مشاريعك</span>
+                        </div>
+                        <div class="auth-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>دفع آمن وسهل</span>
+                        </div>
+                    </div>
+                    <div class="auth-testimonial">
+                        <p>"StartAPI ساعدني في العثور على أفضل محامي لمشروعي"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span>أحمد محمد - رائد أعمال</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نموذج تسجيل الدخول -->
+            <div class="auth-form-container">
+                <div class="auth-form-header">
+                    <h2 class="auth-title">تسجيل الدخول</h2>
+                    <p class="auth-subtitle">أدخل بياناتك للوصول إلى حسابك</p>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <!-- نوع المستخدم -->
+                    <div class="user-type-selector">
+                        <div class="user-type-options">
+                            <button type="button" class="user-type-btn active" data-type="client">
+                                <i class="fas fa-user"></i>
+                                <span>عميل</span>
+                            </button>
+                            <button type="button" class="user-type-btn" data-type="expert">
+                                <i class="fas fa-user-tie"></i>
+                                <span>خبير</span>
+                            </button>
+                            <button type="button" class="user-type-btn" data-type="admin">
+                                <i class="fas fa-user-shield"></i>
+                                <span>مدير</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- حقل البريد الإلكتروني -->
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope"></i>
+                            البريد الإلكتروني
+                        </label>
+                        <div class="input-group">
+                            <input type="email" id="email" class="form-input" placeholder="example@domain.com" required>
+                            <div class="input-icon">
+                                <i class="fas fa-at"></i>
+                            </div>
+                        </div>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+
+                    <!-- حقل كلمة المرور -->
+                    <div class="form-group">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock"></i>
+                            كلمة المرور
+                        </label>
+                        <div class="input-group">
+                            <input type="password" id="password" class="form-input" placeholder="أدخل كلمة المرور" required>
+                            <div class="input-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <button type="button" class="password-toggle" id="passwordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+
+                    <!-- تذكرني ونسيت كلمة المرور -->
+                    <div class="form-options">
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <input type="checkbox" id="rememberMe" style="width: 16px; height: 16px;">
+                            <label for="rememberMe" style="color: rgba(255,255,255,0.8); font-size: 14px; cursor: pointer;">
+                                تذكرني
+                            </label>
+                        </div>
+                        <a href="forgot-password.html" class="forgot-password">
+                            نسيت كلمة المرور؟
+                        </a>
+                    </div>
+
+                    <!-- زر تسجيل الدخول -->
+                    <button type="submit" class="auth-btn" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                        <div class="spinner" id="loginSpinner"></div>
+                    </button>
+
+                    <!-- تسجيل الدخول عبر -->
+                    <div class="social-login">
+                        <p class="social-login-text">أو سجل الدخول باستخدام</p>
+                        <div class="social-buttons">
+                            <button type="button" class="social-btn google-btn">
+                                <i class="fab fa-google"></i>
+                                Google
+                            </button>
+                            <button type="button" class="social-btn facebook-btn">
+                                <i class="fab fa-facebook-f"></i>
+                                Facebook
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- رابط إنشاء حساب -->
+                    <div class="auth-link">
+                        <span>ليس لديك حساب؟</span>
+                        <a href="register.html" class="auth-link-btn">
+                            إنشاء حساب جديد
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script src="auth.js"></script>
+    
+    <!-- JavaScript مبسط للمصادقة -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const passwordToggle = document.getElementById('passwordToggle');
+            const loginBtn = document.getElementById('loginBtn');
+            const userTypeBtns = document.querySelectorAll('.user-type-btn');
+            
+            let currentUserType = 'client';
+            
+            // تبديل نوع المستخدم
+            userTypeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    userTypeBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentUserType = this.dataset.type;
+                });
+            });
+            
+            // إظهار/إخفاء كلمة المرور
+            passwordToggle.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+            
+            // التحقق من صحة البريد الإلكتروني
+            emailInput.addEventListener('blur', function() {
+                const email = this.value.trim();
+                const emailError = document.getElementById('emailError');
+                
+                if (!email) {
+                    emailError.textContent = 'البريد الإلكتروني مطلوب';
+                    emailError.style.display = 'block';
+                    this.classList.add('error');
+                } else if (!isValidEmail(email)) {
+                    emailError.textContent = 'البريد الإلكتروني غير صالح';
+                    emailError.style.display = 'block';
+                    this.classList.add('error');
+                } else {
+                    emailError.style.display = 'none';
+                    this.classList.remove('error');
+                }
+            });
+            
+            // التحقق من كلمة المرور
+            passwordInput.addEventListener('blur', function() {
+                const password = this.value;
+                const passwordError = document.getElementById('passwordError');
+                
+                if (!password) {
+                    passwordError.textContent = 'كلمة المرور مطلوبة';
+                    passwordError.style.display = 'block';
+                    this.classList.add('error');
+                } else if (password.length < 6) {
+                    passwordError.textContent = 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+                    passwordError.style.display = 'block';
+                    this.classList.add('error');
+                } else {
+                    passwordError.style.display = 'none';
+                    this.classList.remove('error');
+                }
+            });
+            
+            // تسجيل الدخول
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+                
+                // التحقق من الحقول
+                let isValid = true;
+                
+                if (!email || !isValidEmail(email)) {
+                    document.getElementById('emailError').textContent = 'يرجى إدخال بريد إلكتروني صالح';
+                    document.getElementById('emailError').style.display = 'block';
+                    emailInput.classList.add('error');
+                    isValid = false;
+                }
+                
+                if (!password || password.length < 6) {
+                    document.getElementById('passwordError').textContent = 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+                    document.getElementById('passwordError').style.display = 'block';
+                    passwordInput.classList.add('error');
+                    isValid = false;
+                }
+                
+                if (!isValid) {
+                    return;
+                }
+                
+                // عرض حالة التحميل
+                loginBtn.disabled = true;
+                document.getElementById('loginSpinner').style.display = 'block';
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> جاري تسجيل الدخول...';
+                
+                // محاكاة تسجيل الدخول
+                setTimeout(() => {
+                    console.log('تسجيل الدخول:', { email, password, rememberMe, userType: currentUserType });
+                    
+                    // إعادة تعيين النموذج
+                    loginBtn.disabled = false;
+                    document.getElementById('loginSpinner').style.display = 'none';
+                    loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> تسجيل الدخول';
+                    
+                    // عرض رسالة نجاح
+                    alert('تم تسجيل الدخول بنجاح! سيتم توجيهك إلى لوحة التحكم.');
+                    
+                    // توجيه المستخدم (في الواقع، هذا سيكون توجيه حقيقي)
+                    setTimeout(() => {
+                        switch(currentUserType) {
+                            case 'client':
+                                window.location.href = 'client-dashboard.html';
+                                break;
+                            case 'expert':
+                                window.location.href = 'expert-dashboard.html';
+                                break;
+                            case 'admin':
+                                window.location.href = 'admin-dashboard.html';
+                                break;
+                            default:
+                                window.location.href = 'index.html';
+                        }
+                    }, 1000);
+                    
+                }, 2000);
+            });
+            
+            // تسجيل الدخول الاجتماعي
+            document.querySelectorAll('.social-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const provider = this.classList.contains('google-btn') ? 'Google' : 'Facebook';
+                    alert(`سيتم تسجيل الدخول باستخدام ${provider} (هذه محاكاة فقط)`);
+                });
+            });
+            
+            // دالة التحقق من صحة البريد الإلكتروني
+            function isValidEmail(email) {
+                const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                return re.test(String(email).toLowerCase());
+            }
+        });
+    </script>
+</body>
+</html>

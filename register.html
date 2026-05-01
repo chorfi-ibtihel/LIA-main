@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - Starti</title>
+    
+    <!-- رابط CSS الرئيسي -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- رابط CSS الخاص بالمصادقة -->
+    <link rel="stylesheet" href="auth.css">
+    
+    <!-- رابط خط Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- رابط أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS إضافي للتحسينات -->
+    <style>
+        /* تحسينات خاصة بصفحة التسجيل */
+        .account-type-selector {
+            margin-bottom: 30px;
+        }
+        
+        .account-type-title {
+            font-size: 18px;
+            color: white;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .account-type-options {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .account-type-card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .account-type-card.active {
+            background: rgba(24, 198, 248, 0.1);
+            border-color: #18C6F8;
+            transform: translateY(-5px);
+        }
+        
+        .account-type-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(24, 198, 248, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 20px;
+            color: #18C6F8;
+        }
+        
+        .account-type-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: white;
+        }
+        
+        .account-type-card p {
+            font-size: 12px;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+        
+        .account-type-check {
+            display: none;
+        }
+        
+        .account-type-card.active .account-type-check {
+            display: block;
+            color: #18C6F8;
+            margin-top: 10px;
+        }
+        
+        /* خطوات التسجيل */
+        .register-steps {
+            margin-bottom: 30px;
+        }
+        
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .step {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+        
+        .step.active {
+            background: #18C6F8;
+            border-color: #18C6F8;
+            color: #0A1A2F;
+        }
+        
+        .step-line {
+            width: 50px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .step.active + .step-line {
+            background: rgba(24, 198, 248, 0.3);
+        }
+        
+        .step-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+        }
+        
+        .step-labels span {
+            text-align: center;
+            width: 33%;
+        }
+        
+        /* محتوى الخطوات */
+        .step-content {
+            display: none;
+        }
+        
+        .step-content.active {
+            display: block;
+        }
+        
+        .step-title {
+            font-size: 18px;
+            color: white;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .step-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+        
+        .prev-step-btn, .next-step-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .prev-step-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .next-step-btn {
+            background: #18C6F8;
+            color: #0A1A2F;
+            border: 1px solid #18C6F8;
+        }
+        
+        .prev-step-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .next-step-btn:hover {
+            background: #0ea5e9;
+        }
+        
+        /* قوة كلمة المرور */
+        .password-strength {
+            margin-top: 8px;
+        }
+        
+        .strength-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        
+        .strength-bar::before {
+            content: '';
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: #ff4757;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .password-weak .strength-bar::before {
+            width: 25%;
+            background: #ff4757;
+        }
+        
+        .password-medium .strength-bar::before {
+            width: 50%;
+            background: #ffa502;
+        }
+        
+        .password-good .strength-bar::before {
+            width: 75%;
+            background: #2ed573;
+        }
+        
+        .password-strong .strength-bar::before {
+            width: 100%;
+            background: #2ed573;
+        }
+        
+        .strength-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* النص الطويل */
+        .form-textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .char-count {
+            text-align: left;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 5px;
+        }
+        
+        /* اختيارات */
+        .form-select {
+            width: 100%;
+            padding: 12px 40px 12px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            appearance: none;
+            cursor: pointer;
+        }
+        
+        /* شروط الخدمة */
+        .terms-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .terms-content h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #18C6F8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .terms-content p {
+            font-size: 14px;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+        
+        .terms-content ul {
+            list-style: none;
+            padding-right: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .terms-content li {
+            font-size: 13px;
+            margin-bottom: 8px;
+            opacity: 0.8;
+            position: relative;
+        }
+        
+        .terms-content li::before {
+            content: '•';
+            color: #18C6F8;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: 8px;
+        }
+        
+        .terms-checkbox, .newsletter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .terms-link {
+            color: #18C6F8;
+            text-decoration: none;
+        }
+        
+        .terms-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* رسالة النجاح */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .success-content i {
+            font-size: 50px;
+            color: #18C6F8;
+            margin-bottom: 20px;
+        }
+        
+        .success-content h3 {
+            font-size: 24px;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .success-content p {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        
+        .success-btn {
+            padding: 12px 30px;
+            background: #18C6F8;
+            color: #0A1A2F;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .success-btn:hover {
+            background: #0ea5e9;
+            transform: translateY(-2px);
+        }
+        
+        /* الإحصائيات */
+        .auth-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+        
+        .auth-stat {
+            text-align: center;
+        }
+        
+        .auth-stat .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #18C6F8;
+            margin-bottom: 5px;
+        }
+        
+        .auth-stat .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        /* تحسينات التجاوب */
+        @media (max-width: 768px) {
+            .account-type-options {
+                flex-direction: column;
+            }
+            
+            .step-labels {
+                display: none;
+            }
+            
+            .step-line {
+                width: 30px;
+            }
+            
+            .auth-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .step-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .step {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+            
+            .step-line {
+                width: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="auth-page">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="logo-container" onclick="window.location.href='index.html'">
+                <img src="logo.png" class="logo" alt="StartAPI Logo">
+                <span class="logo-text">LIA<span class="logo-highlight"></span></span>
+            </div>
+
+            <!-- زر العودة للرئيسية -->
+            <div class="back-home" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+                <span>العودة للرئيسية</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم إنشاء حساب -->
+    <section class="auth-section">
+        <div class="auth-container">
+            <!-- نموذج إنشاء حساب -->
+            <div class="auth-form-container">
+                <div class="auth-form-header">
+                    <h2 class="auth-title">إنشاء حساب جديد</h2>
+                    <p class="auth-subtitle">انضم إلى مجتمع StartAPI وابدأ رحلتك</p>
+                </div>
+
+                <form id="registerForm" class="auth-form">
+                    <!-- نوع الحساب -->
+                    <div class="account-type-selector">
+                        <h3 class="account-type-title">أنا أريد أن:</h3>
+                        <div class="account-type-options">
+                            <div class="account-type-card" data-type="client">
+                                <div class="account-type-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <h4>ابحث عن خدمات</h4>
+                                <p>أبحث عن خبراء لأتمم مشاريعي</p>
+                                <div class="account-type-check">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                            <div class="account-type-card active" data-type="expert">
+                                <div class="account-type-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <h4>أقدم خدمات</h4>
+                                <p>أقدم خبرتي للعملاء وأطور أعمالي</p>
+                                <div class="account-type-check">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- خطوات التسجيل -->
+                    <div class="register-steps">
+                        <div class="step-indicator">
+                            <div class="step active" data-step="1">1</div>
+                            <div class="step-line"></div>
+                            <div class="step" data-step="2">2</div>
+                            <div class="step-line"></div>
+                            <div class="step" data-step="3">3</div>
+                        </div>
+                        <div class="step-labels">
+                            <span>المعلومات الأساسية</span>
+                            <span>البيانات المهنية</span>
+                            <span>إكمال التسجيل</span>
+                        </div>
+                    </div>
+
+                    <!-- الخطوة 1: المعلومات الأساسية -->
+                    <div class="step-content active" id="step1">
+                        <h3 class="step-title">المعلومات الأساسية</h3>
+                        
+                        <!-- الاسم الكامل -->
+                        <div class="form-group">
+                            <label for="fullName" class="form-label">
+                                <i class="fas fa-user"></i>
+                                الاسم الكامل
+                            </label>
+                            <div class="input-group">
+                                <input type="text" id="fullName" class="form-input" placeholder="أحمد محمد" required>
+                                <div class="input-icon">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                            </div>
+                            <div class="error-message" id="fullNameError"></div>
+                        </div>
+
+                        <!-- البريد الإلكتروني -->
+                        <div class="form-group">
+                            <label for="regEmail" class="form-label">
+                                <i class="fas fa-envelope"></i>
+                                البريد الإلكتروني
+                            </label>
+                            <div class="input-group">
+                                <input type="email" id="regEmail" class="form-input" placeholder="example@domain.com" required>
+                                <div class="input-icon">
+                                    <i class="fas fa-at"></i>
+                                </div>
+                            </div>
+                            <div class="error-message" id="regEmailError"></div>
+                        </div>
+
+                        <!-- رقم الهاتف -->
+                        <div class="form-group">
+                            <label for="phone" class="form-label">
+                                <i class="fas fa-phone"></i>
+                                رقم الهاتف
+                            </label>
+                            <div class="input-group">
+                                <input type="tel" id="phone" class="form-input" placeholder="05XXXXXXXX" required>
+                                <div class="input-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                            </div>
+                            <div class="error-message" id="phoneError"></div>
+                        </div>
+
+                        <!-- كلمة المرور -->
+                        <div class="form-group">
+                            <label for="regPassword" class="form-label">
+                                <i class="fas fa-lock"></i>
+                                كلمة المرور
+                            </label>
+                            <div class="input-group">
+                                <input type="password" id="regPassword" class="form-input" placeholder="كلمة مرور قوية" required>
+                                <div class="input-icon">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <button type="button" class="password-toggle" id="regPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar"></div>
+                                <span class="strength-text">قوة كلمة المرور</span>
+                            </div>
+                        </div>
+
+                        <!-- تأكيد كلمة المرور -->
+                        <div class="form-group">
+                            <label for="confirmPassword" class="form-label">
+                                <i class="fas fa-lock"></i>
+                                تأكيد كلمة المرور
+                            </label>
+                            <div class="input-group">
+                                <input type="password" id="confirmPassword" class="form-input" placeholder="أعد كتابة كلمة المرور" required>
+                                <div class="input-icon">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                            </div>
+                            <div class="error-message" id="confirmPasswordError"></div>
+                        </div>
+
+                        <button type="button" class="next-step-btn" data-next="2">
+                            التالي
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+
+                    <!-- الخطوة 2: البيانات المهنية (للخبراء) -->
+                    <div class="step-content" id="step2">
+                        <h3 class="step-title">البيانات المهنية</h3>
+                        
+                        <!-- التخصص -->
+                        <div class="form-group">
+                            <label for="specialization" class="form-label">
+                                <i class="fas fa-graduation-cap"></i>
+                                التخصص
+                            </label>
+                            <div class="input-group">
+                                <select id="specialization" class="form-input" required>
+                                    <option value="" disabled selected>اختر تخصصك</option>
+                                    <option value="lawyer">محاماة</option>
+                                    <option value="accountant">محاسبة</option>
+                                    <option value="financial">استشارات مالية</option>
+                                    <option value="consultant">استشاري أعمال</option>
+                                    <option value="designer">تصميم</option>
+                                    <option value="programmer">برمجة</option>
+                                </select>
+                                <div class="input-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- سنوات الخبرة -->
+                        <div class="form-group">
+                            <label for="experience" class="form-label">
+                                <i class="fas fa-chart-line"></i>
+                                سنوات الخبرة
+                            </label>
+                            <div class="input-group">
+                                <select id="experience" class="form-input" required>
+                                    <option value="" disabled selected>اختر سنوات الخبرة</option>
+                                    <option value="0-2">أقل من سنتين</option>
+                                    <option value="2-5">2-5 سنوات</option>
+                                    <option value="5-10">5-10 سنوات</option>
+                                    <option value="10+">أكثر من 10 سنوات</option>
+                                </select>
+                                <div class="input-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- السعر بالساعة -->
+                        <div class="form-group">
+                            <label for="hourlyRate" class="form-label">
+                                <i class="fas fa-money-bill-wave"></i>
+                                السعر التقريبي بالساعة (دج)
+                            </label>
+                            <div class="input-group">
+                                <input type="number" id="hourlyRate" class="form-input" placeholder="مثال: 5000" min="0" required>
+                                <div class="input-icon">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- السيرة الذاتية -->
+                        <div class="form-group">
+                            <label for="bio" class="form-label">
+                                <i class="fas fa-file-alt"></i>
+                                نبذة عنك
+                            </label>
+                            <textarea id="bio" class="form-textarea" placeholder="اكتب نبذة مختصرة عن خبرتك ومهاراتك..." rows="4" maxlength="500"></textarea>
+                            <div class="char-count">
+                                <span id="charCount">0</span>/500 حرف
+                            </div>
+                        </div>
+
+                        <div class="step-buttons">
+                            <button type="button" class="prev-step-btn" data-prev="1">
+                                <i class="fas fa-arrow-right"></i>
+                                السابق
+                            </button>
+                            <button type="button" class="next-step-btn" data-next="3">
+                                التالي
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- الخطوة 3: إكمال التسجيل -->
+                    <div class="step-content" id="step3">
+                        <h3 class="step-title">إكمال التسجيل</h3>
+                        
+                        <!-- شروط الخدمة -->
+                        <div class="terms-section">
+                            <div class="terms-content">
+                                <h4><i class="fas fa-file-contract"></i> شروط وأحكام الاستخدام</h4>
+                                <p>بإنشاء حساب في StartAPI، فإنك توافق على:</p>
+                                <ul>
+                                    <li>التزامك بمعايير المهنية والأخلاقية</li>
+                                    <li>الحفاظ على سرية معلومات العملاء</li>
+                                    <li>التواصل المهني والاحترافي مع الجميع</li>
+                                    <li>دفع العمولات المستحقة حسب النظام</li>
+                                    <li>احترام قوانين وأنظمة المنصة</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="terms-checkbox">
+                                <input type="checkbox" id="termsAgreement" required>
+                                <label for="termsAgreement" style="color: rgba(255,255,255,0.8); font-size: 14px; cursor: pointer;">
+                                    أوافق على <a href="#" class="terms-link">شروط الاستخدام</a> و <a href="#" class="terms-link">سياسة الخصوصية</a>
+                                </label>
+                            </div>
+
+                            <div class="newsletter-checkbox">
+                                <input type="checkbox" id="newsletter" checked>
+                                <label for="newsletter" style="color: rgba(255,255,255,0.8); font-size: 14px; cursor: pointer;">
+                                    أرغب في تلقي عروض وتحديثات عبر البريد الإلكتروني
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="step-buttons">
+                            <button type="button" class="prev-step-btn" data-prev="2">
+                                <i class="fas fa-arrow-right"></i>
+                                السابق
+                            </button>
+                            <button type="submit" class="auth-btn" id="registerBtn">
+                                <i class="fas fa-user-plus"></i>
+                                إنشاء الحساب
+                                <div class="spinner" id="registerSpinner"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- رابط تسجيل الدخول -->
+                    <div class="auth-link">
+                        <span>هل لديك حساب بالفعل؟</span>
+                        <a href="login.html" class="auth-link-btn">
+                            تسجيل الدخول
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </form>
+
+                <!-- رسالة النجاح -->
+                <div class="success-message" id="successMessage">
+                    <div class="success-content">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>تم إنشاء الحساب بنجاح!</h3>
+                        <p>تم إرسال رابط التفعيل إلى بريدك الإلكتروني</p>
+                        <button class="success-btn" onclick="window.location.href='login.html'">
+                            الانتقال لتسجيل الدخول
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الشكل الجانبي -->
+            <div class="auth-side">
+                <div class="auth-side-content">
+                    <h2 class="auth-side-title">انضم إلى مجتمعنا!</h2>
+                    <p class="auth-side-text">
+                        سجل الآن وكن جزءاً من أكبر منصة لربط الخبراء بالعملاء في الوطن العربي
+                    </p>
+                    <div class="auth-stats">
+                        <div class="auth-stat">
+                            <div class="stat-number">250+</div>
+                            <div class="stat-label">خبير معتمد</div>
+                        </div>
+                        <div class="auth-stat">
+                            <div class="stat-number">1200+</div>
+                            <div class="stat-label">مشروع مكتمل</div>
+                        </div>
+                        <div class="auth-stat">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">رضا العملاء</div>
+                        </div>
+                    </div>
+                    <div class="auth-testimonial">
+                        <p>"StartAPI غيرت طريقة عملي وزادت من دخلي بنسبة 300%"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <span>سارة أحمد - محامية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // عناصر DOM
+            const registerForm = document.getElementById('registerForm');
+            const accountTypeCards = document.querySelectorAll('.account-type-card');
+            const nextStepBtns = document.querySelectorAll('.next-step-btn');
+            const prevStepBtns = document.querySelectorAll('.prev-step-btn');
+            const steps = document.querySelectorAll('.step-content');
+            const stepIndicators = document.querySelectorAll('.step');
+            const bioTextarea = document.getElementById('bio');
+            const charCount = document.getElementById('charCount');
+            const regPasswordInput = document.getElementById('regPassword');
+            const regPasswordToggle = document.getElementById('regPasswordToggle');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const registerBtn = document.getElementById('registerBtn');
+            const successMessage = document.getElementById('successMessage');
+            
+            let currentStep = 1;
+            let accountType = 'expert';
+            let formData = {};
+            
+            // اختيار نوع الحساب
+            accountTypeCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    accountTypeCards.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    accountType = this.dataset.type;
+                    
+                    // إذا كان حساب عميل، تخطي الخطوة 2
+                    if (accountType === 'client' && currentStep === 2) {
+                        goToStep(3);
+                    }
+                });
+            });
+            
+            // عداد أحرف السيرة الذاتية
+            if (bioTextarea) {
+                bioTextarea.addEventListener('input', function() {
+                    const count = this.value.length;
+                    charCount.textContent = count;
+                });
+            }
+            
+            // إظهار/إخفاء كلمة المرور
+            if (regPasswordToggle) {
+                regPasswordToggle.addEventListener('click', function() {
+                    const type = regPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    regPasswordInput.setAttribute('type', type);
+                    this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+                });
+            }
+            
+            // قوة كلمة المرور
+            if (regPasswordInput) {
+                regPasswordInput.addEventListener('input', function() {
+                    const password = this.value;
+                    const passwordStrength = document.getElementById('passwordStrength');
+                    
+                    // إزالة جميع الفئات السابقة
+                    passwordStrength.className = 'password-strength';
+                    
+                    let strength = 0;
+                    
+                    if (password.length >= 8) strength++;
+                    if (/[A-Z]/.test(password)) strength++;
+                    if (/[a-z]/.test(password)) strength++;
+                    if (/[0-9]/.test(password)) strength++;
+                    if (/[^A-Za-z0-9]/.test(password)) strength++;
+                    
+                    switch(strength) {
+                        case 0:
+                        case 1:
+                            passwordStrength.classList.add('password-weak');
+                            break;
+                        case 2:
+                            passwordStrength.classList.add('password-weak');
+                            break;
+                        case 3:
+                            passwordStrength.classList.add('password-medium');
+                            break;
+                        case 4:
+                            passwordStrength.classList.add('password-good');
+                            break;
+                        case 5:
+                            passwordStrength.classList.add('password-strong');
+                            break;
+                    }
+                    
+                    // التحقق من تطابق كلمة المرور
+                    if (confirmPasswordInput.value) {
+                        validatePasswordMatch();
+                    }
+                });
+            }
+            
+            // التحقق من تطابق كلمة المرور
+            if (confirmPasswordInput) {
+                confirmPasswordInput.addEventListener('input', validatePasswordMatch);
+            }
+            
+            function validatePasswordMatch() {
+                const password = regPasswordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+                const errorElement = document.getElementById('confirmPasswordError');
+                
+                if (confirmPassword && password !== confirmPassword) {
+                    if (errorElement) {
+                        errorElement.textContent = 'كلمة المرور غير متطابقة';
+                        errorElement.style.display = 'block';
+                    }
+                    confirmPasswordInput.classList.add('error');
+                    return false;
+                } else {
+                    if (errorElement) {
+                        errorElement.style.display = 'none';
+                    }
+                    confirmPasswordInput.classList.remove('error');
+                    return true;
+                }
+            }
+            
+            // التنقل بين الخطوات
+            nextStepBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const nextStep = parseInt(this.dataset.next);
+                    
+                    // التحقق من صحة البيانات قبل الانتقال
+                    if (!validateStep(currentStep)) {
+                        alert('يرجى ملء جميع الحقول المطلوبة بشكل صحيح');
+                        return;
+                    }
+                    
+                    goToStep(nextStep);
+                });
+            });
+            
+            prevStepBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const prevStep = parseInt(this.dataset.prev);
+                    goToStep(prevStep);
+                });
+            });
+            
+            function goToStep(step) {
+                // تحديث الخطوات النشطة
+                steps.forEach(s => s.classList.remove('active'));
+                stepIndicators.forEach(s => s.classList.remove('active'));
+                
+                // إظهار الخطوة المطلوبة
+                document.getElementById(`step${step}`).classList.add('active');
+                
+                // تحديث المؤشر
+                for (let i = 1; i <= step; i++) {
+                    document.querySelector(`.step[data-step="${i}"]`).classList.add('active');
+                    if (i < step) {
+                        document.querySelectorAll(`.step[data-step="${i}"] + .step-line`).forEach(line => {
+                            line.style.background = 'rgba(24, 198, 248, 0.3)';
+                        });
+                    }
+                }
+                
+                currentStep = step;
+                
+                // إخفاء الخطوة 2 إذا كان حساب عميل
+                if (accountType === 'client' && step === 2) {
+                    goToStep(3);
+                }
+            }
+            
+            // التحقق من صحة كل خطوة
+            function validateStep(step) {
+                let isValid = true;
+                
+                switch(step) {
+                    case 1:
+                        const fullName = document.getElementById('fullName').value.trim();
+                        const email = document.getElementById('regEmail').value.trim();
+                        const phone = document.getElementById('phone').value.trim();
+                        const password = regPasswordInput.value;
+                        const confirmPassword = confirmPasswordInput.value;
+                        
+                        if (!fullName) {
+                            document.getElementById('fullNameError').textContent = 'الاسم الكامل مطلوب';
+                            document.getElementById('fullNameError').style.display = 'block';
+                            isValid = false;
+                        }
+                        
+                        if (!email || !isValidEmail(email)) {
+                            document.getElementById('regEmailError').textContent = 'يرجى إدخال بريد إلكتروني صالح';
+                            document.getElementById('regEmailError').style.display = 'block';
+                            isValid = false;
+                        }
+                        
+                        if (!phone || !isValidPhone(phone)) {
+                            document.getElementById('phoneError').textContent = 'يرجى إدخال رقم هاتف صالح';
+                            document.getElementById('phoneError').style.display = 'block';
+                            isValid = false;
+                        }
+                        
+                        if (!password || password.length < 6) {
+                            isValid = false;
+                        }
+                        
+                        if (!validatePasswordMatch()) {
+                            isValid = false;
+                        }
+                        
+                        // حفظ البيانات
+                        formData = {
+                            ...formData,
+                            fullName,
+                            email,
+                            phone,
+                            password,
+                            accountType
+                        };
+                        break;
+                        
+                    case 2:
+                        if (accountType === 'expert') {
+                            const specialization = document.getElementById('specialization').value;
+                            const experience = document.getElementById('experience').value;
+                            const hourlyRate = document.getElementById('hourlyRate').value;
+                            const bio = bioTextarea.value;
+                            
+                            if (!specialization || !experience || !hourlyRate) {
+                                isValid = false;
+                            }
+                            
+                            // حفظ البيانات المهنية
+                            formData = {
+                                ...formData,
+                                specialization,
+                                experience,
+                                hourlyRate,
+                                bio
+                            };
+                        }
+                        break;
+                }
+                
+                return isValid;
+            }
+            
+            // إنشاء الحساب
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // التحقق من الموافقة على الشروط
+                const termsAgreement = document.getElementById('termsAgreement').checked;
+                if (!termsAgreement) {
+                    alert('يجب الموافقة على شروط الاستخدام');
+                    return;
+                }
+                
+                // التحقق النهائي من جميع الخطوات
+                if (!validateStep(1) || (accountType === 'expert' && !validateStep(2))) {
+                    alert('يرجى التأكد من صحة جميع البيانات');
+                    goToStep(1);
+                    return;
+                }
+                
+                // إضافة الاشتراك في النشرة البريدية
+                formData.newsletter = document.getElementById('newsletter').checked;
+                
+                // عرض حالة التحميل
+                registerBtn.disabled = true;
+                registerBtn.innerHTML = '<i class="fas fa-user-plus"></i> جاري إنشاء الحساب...';
+                
+                // محاكاة إنشاء الحساب
+                setTimeout(() => {
+                    console.log('إنشاء حساب:', formData);
+                    
+                    // عرض رسالة النجاح
+                    registerForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    
+                    // إعادة تعيين النموذج بعد 5 ثوانٍ
+                    setTimeout(() => {
+                        registerForm.reset();
+                        registerForm.style.display = 'block';
+                        successMessage.style.display = 'none';
+                        registerBtn.disabled = false;
+                        registerBtn.innerHTML = '<i class="fas fa-user-plus"></i> إنشاء الحساب';
+                        goToStep(1);
+                    }, 5000);
+                    
+                }, 2000);
+            });
+            
+            // دالة التحقق من صحة البريد الإلكتروني
+            function isValidEmail(email) {
+                const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                return re.test(String(email).toLowerCase());
+            }
+            
+            // دالة التحقق من صحة رقم الهاتف (مثال للجزائر)
+            function isValidPhone(phone) {
+                const re = /^(05|06|07)[0-9]{8}$/;
+                return re.test(phone);
+            }
+        });
+    </script>
+    
+</body>
+</html>
